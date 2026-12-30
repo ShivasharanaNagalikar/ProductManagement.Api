@@ -1,1 +1,11 @@
-*.bak 
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Backup files
+*.bak
