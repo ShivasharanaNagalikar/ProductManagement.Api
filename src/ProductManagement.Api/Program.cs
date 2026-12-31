@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ProductManagement.Api.Data;
+using ProductManagement.Api.Services.Interfaces;
+using ProductManagement.Api.Services.Implementations;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,18 +10,17 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// Database registration
 builder.Services.AddDbContext<ProductManagementDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddDbContext<ProductManagementDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")));
-
-// Temporary database connectivity test
+// Health check
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<ProductManagementDbContext>();
 
+// Application services
+builder.Services.AddScoped<IProductService, ProductService>();
 var app = builder.Build();
 
 // Configure HTTP pipeline
